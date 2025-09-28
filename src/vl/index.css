@@ -1,0 +1,24 @@
+.virtual-list-container{
+    overflow:auto;
+    position:relative;
+    border: 1px solid black;
+    min-width: 120px;
+}
+.virtual-list-phantom{
+    position: relative;
+    width: 100%;
+}
+.virtual-list-content{
+    position:absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+.list-item {
+  box-sizing: border-box;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  background-color: #fff;
+}
