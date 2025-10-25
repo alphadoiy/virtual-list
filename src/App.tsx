@@ -18,7 +18,13 @@ const App = () => {
         data={largeListData}
         containerHeight={400} // 容器高度
         itemHeight={50}
-      ></VirtualList>
+      >
+        {(item, _, props) => (
+          <div {...props} style={{ ...props.style, height: '50px', border: '1px solid #ccc', padding: '10px' }}>
+            {item.text}
+          </div>
+        )}
+      </VirtualList>
     </div>
   );
 };
