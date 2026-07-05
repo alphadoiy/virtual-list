@@ -93,7 +93,16 @@ export const VirtualList = ({
     const itemScrollPercentage = itemIndex / data.length
 
     const itemHeight = elHeightMap.current[itemIndex] || defaultItemHeight;
-    const itemRelativeTop = (containerHeight * scrollPercentage - (scrollPercentage - itemScrollPercentage) * data.length * itemHeight)
+    // 这里满足两个条件即可：
+    // 基准元素的初始位置为containerHeight * scrollPercentage
+    // 下一个基准元素和当前基准元素的距离为当前基准元素的高度
+    // 本质上是构造一个连续的函数，初态（第一个元素在最开头）和终态（最后一个元素在最结尾）都有了，
+    // 考虑自变量为每个元素，只需要映射好每个元素所在的位置即可，最简单的就是均分可见容器的高度，
+    // 即每个元素的初始位置为containerHeight * scrollPercentage
+    // 滚动条本质上就是进度条，尤其在当前虚拟列表的实现，滚动不一定是均匀的，
+    // 同样1%的滚动，可能对应不同的高度，因为实际上的滚动依赖于当前的startItemTop的计算
+    // 尽管不均匀，但是要确保连续，也就是滚动过程中，元素不会重叠错位，本质上就是确保元素之间的相对距离是正确的，也需要纳入函数构造的考虑范围内
+    const itemRelativeTop = (containerHeight * scrollPercentage - (scrollPercentage - itemScrollPercentage) / (1 / data.length)) * itemHeight
 
     let startItemTop = itemRelativeTop + scrollTop;
     console.log("scrollTop", scrollTop)
